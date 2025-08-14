@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información - Hospital Liceista SPS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #5c5c5e, #9c9cae);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        /* NAVBAR */
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0;
+            flex-wrap: wrap;
+            z-index: 999;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 12px 20px;
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            left: 0;
+        }
+
+        nav ul li a:hover {
+            color: #cfcfcf;
+            transform: translateY(-2px);
+        }
+
+        /* SUBMENÚ */
+        nav ul li div {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 15px 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav ul li:hover div {
+            display: block;
+        }
+
+        nav ul li div ul {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li div ul li a {
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li div ul li a:hover {
+            background: linear-gradient(135deg, #5f5f68, #888);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, rgba(92, 92, 94, 0.9), rgba(156, 156, 174, 0.9));
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(95, 95, 104, 0.7);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* SECTION STYLES */
+        .info-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .info-section:nth-child(even) {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* HISTORIA SECTION */
+        .historia-timeline {
+            display: grid;
+            gap: 40px;
+            margin-top: 50px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #5f5f68, #888);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #5f5f68;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            text-align: left;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* MISSION VISION SECTION */
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(95, 95, 104, 0.05), transparent);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+
+        .mv-card:hover::before {
+            animation: shine 1.5s ease-in-out;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .mv-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #5f5f68;
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .mv-card p {
+            color: #555;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* VALUES SECTION */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-item {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .value-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #5f5f68;
+        }
+
+        .value-item h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* STATS SECTION */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #5f5f68;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .stat-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* LOCATION SECTION */
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        .location-info {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .location-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #5f5f68;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .contact-item span {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .map-container {
+            background: #f8f9fa;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: #666;
+        }
+
+        .map-placeholder .map-icon {
+            font-size: 4rem;
+            color: #5f5f68;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #cfcfcf;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .info-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+
+                <li>
+                    <a href="ServiciosMedicos.html">Servicios médicos</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Consulta médica</a></li>
+                            <li><a href="#">Laboratorio</a></li>
+                            <li><a href="#">Farmacia</a></li>
+                            <li><a href="#">Rayos X</a></li>
+                            <li><a href="#">Ultrasonido</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="NuestrosMedicos.html">Nuestros médicos</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Dr. Maynor López</a></li>
+                            <li><a href="#">Dra. Ana Pérez</a></li>
+                            <li><a href="#">Dr. Juan García</a></li>
+                            <li><a href="#">Dra. María López</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="resultados.html">Para pacientes</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Resultados de laboratorio</a></li>
+                            <li><a href="#">Recetas médicas</a></li>
+                            <li><a href="#">Información de seguros</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="../DevWeb_1/insertar_medico.php">Sistema de gestiones</a>
+                    <div>
+                        <ul>
+                            <li><a href="../DevWeb_1/insertar_medico.php">Médicos</a></li>
+                            <li><a href="../DevWeb_1/insertar_paciente.php">Pacientes</a></li>
+                            <li><a href="../DevWeb_1/insertar_historial.php">Historial Médico</a></li>
+                            <li><a href="../DevWeb_1/insertar_especialidad.php">Especialidades</a></li>
+                            <li><a href="../DevWeb_1/insertar_citas.php">Citas</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="Información.html">Información</a>
+                    <div>
+                        <ul>
+                            <li><a href="#historia">Historia del hospital</a></li>
+                            <li><a href="#mision-vision">Misión y visión</a></li>
+                            <li><a href="#valores">Valores</a></li>
+                            <li><a href="#estadisticas">Estadísticas</a></li>
+                            <li><a href="#ubicacion">Ubicación</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Conoce Nuestro Hospital</h1>
+                <p>Más de 15 años de excelencia médica al servicio de San Pedro Sula</p>
+            </div>
+        </section>
+
+        <!-- Historia Section -->
+        <section id="historia" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestra Historia</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>El Hospital Liceista SPS nació del sueño de un grupo de médicos visionarios comprometidos con brindar atención médica de calidad a la comunidad de San Pedro Sula. Desde nuestros inicios, hemos sido pioneros en la implementación de tecnologías médicas avanzadas y en la formación continua de profesionales de la salud.</p>
+                    <p>Nuestra trayectoria ha estado marcada por el crecimiento constante, la innovación tecnológica y, sobre todo, por el compromiso inquebrantable con el bienestar de nuestros pacientes y sus familias.</p>
+                </div>
+                <div class="historia-timeline">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2008</div>
+                        <div class="timeline-content">
+                            <h3>Fundación del Hospital</h3>
+                            <p>Se establece el Hospital Liceista SPS como una institución médica privada con la visión de ofrecer servicios de salud integrales y de alta calidad a la población de San Pedro Sula y sus alrededores. Iniciamos operaciones con 15 camas y un equipo de 8 médicos especialistas.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2010</div>
+                        <div class="timeline-content">
+                            <h3>Primera Expansión</h3>
+                            <p>Ampliación de nuestras instalaciones a 25 camas e incorporación del primer quirófano completamente equipado. Se establece el departamento de emergencias con atención las 24 horas, convirtiéndonos en referente de atención urgente en la zona norte de la ciudad.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-content">
+                            <h3>Expansión de Especialidades</h3>
+                            <p>Incorporación de nuevas especialidades médicas incluyendo cardiología, ginecología, pediatría y traumatología. Adquisición de equipos de diagnóstico por imágenes de última generación, incluyendo nuestro primer equipo de ultrasonido Doppler y sistemas de rayos X digitales.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <h3>Certificación de Calidad</h3>
+                            <p>Obtención de la primera certificación ISO 9001:2015 en calidad de servicios de salud. Implementación de protocolos de seguridad del paciente y sistemas de mejora continua que nos posicionan como hospital de referencia en Honduras.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-content">
+                            <h3>Revolución Digital</h3>
+                            <p>Implementación de sistemas digitales para el manejo de historiales médicos electrónicos y resultados de laboratorio en línea. Inauguración del nuevo centro de emergencias ampliado y modernización completa del laboratorio clínico con tecnología automatizada.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>Centro de Especialidades</h3>
+                            <p>Apertura del Centro de Especialidades Médicas con consultorios especializados en neurología, endocrinología, dermatología y psicología. Incorporación de un segundo quirófano y sala de recuperación post-anestésica de última generación.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content">
+                            <h3>Adaptación COVID-19</h3>
+                            <p>Durante la pandemia, nos adaptamos rápidamente implementando estrictos protocolos de bioseguridad, servicios de telemedicina y una unidad especializada COVID-19. Mantuvimos la atención médica segura y continua para toda la comunidad durante los momentos más difíciles.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h3>Modernización Integral</h3>
+                            <p>Renovación completa de todas las áreas del hospital con tecnología de punta. Incorporación de equipos de diagnóstico avanzado incluyendo tomógrafo computarizado y equipos de endoscopia. Ampliación a 40 camas de hospitalización.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3>Líderes en la Región</h3>
+                            <p>Hoy somos reconocidos como uno de los hospitales líderes en San Pedro Sula y el norte de Honduras. Con más de 75,000 pacientes atendidos, un equipo médico de más de 25 especialistas, y planes de expansión que incluyen una nueva torre médica para 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Misión y Visión Section -->
+        <section id="mision-vision" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Misión y Visión</h2>
+                </div>
+                <div class="mission-vision-grid">
+                    <div class="mv-card fade-in">
+                        <div class="mv-icon">🎯</div>
+                        <h3>Nuestra Misión</h3>
+                        <p>Brindar servicios de salud integrales, seguros y de excelencia, centrados en el paciente y su familia. Nos comprometemos a ofrecer atención médica humanizada, utilizando tecnología de vanguardia y manteniendo los más altos estándares de calidad profesional.</p>
+                        <br>
+                        <p>Promovemos la salud preventiva y curativa, formando profesionales competentes y contribuyendo al bienestar de nuestra comunidad en San Pedro Sula y sus alrededores. Cada día trabajamos para ser el hospital de confianza donde las familias encuentran no solo tratamiento médico, sino también calidez humana y esperanza.</p>
+                    </div>
+                    <div class="mv-card fade-in">
+                        <div class="mv-icon">🌟</div>
+                        <h3>Nuestra Visión</h3>
+                        <p>Ser reconocidos como el hospital líder en San Pedro Sula, referente nacional en calidad, innovación y excelencia en el cuidado de la salud. Aspiramos a expandir nuestros servicios para convertirnos en un centro médico integral que transforme vidas.</p>
+                        <br>
+                        <p>Visualizamos un futuro donde cada paciente reciba atención personalizada y de clase mundial, respaldada por un equipo médico altamente calificado, tecnología médica de última generación y un ambiente de sanación que inspire confianza y esperanza en cada familia que nos confía su salud.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Valores Section -->
+        <section id="valores" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestros Valores</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>Los valores que guían cada una de nuestras acciones y definen nuestra cultura organizacional:</p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-item fade-in">
+                        <div class="value-icon">🤝</div>
+                        <h4>Integridad</h4>
+                        <p>Actuamos con honestidad, transparencia y ética en todas nuestras relaciones profesionales, manteniendo la confianza de nuestros pacientes.</p>
+                    </div>
+                    <div class="value-item fade-in">
+                        <div class="value-icon">🔬</div>
+                        <h4>Innovación</h4>
+                        <p>Incorporamos las últimas tecnologías y metodologías médicas para brindar el mejor cuidado y tratamientos más efectivos.</p>
+                    </div>
+                    <div class="value-item fade-in">
+                        <div class="value-icon">👨‍⚕️</div>
+                        <h4>Profesionalismo</h4>
+                        <p>Mantenemos los más altos estándares de competencia técnica y dedicación en nuestro trabajo diario.</p>
+                    </div>
+                    <div class="value-item fade-in">
+                        <div class="value-icon">🌟</div>
+                        <h4>Compromiso</h4>
+                        <p>Nos dedicamos completamente al bienestar y recuperación de nuestros pacientes, superando sus expectativas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estadísticas Section -->
+        <section id="estadisticas" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestras Estadísticas</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>Más de 15 años de servicio nos respaldan con números que reflejan nuestro compromiso con la comunidad:</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">75,000+</div>
+                        <div class="stat-label">Pacientes Atendidos</div>
+                        <div class="stat-description">Desde nuestra fundación en 2008</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Médicos Especialistas</div>
+                        <div class="stat-description">En más de 15 especialidades médicas</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">40</div>
+                        <div class="stat-label">Camas de Hospitalización</div>
+                        <div class="stat-description">Equipadas con tecnología moderna</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Servicio de Emergencias</div>
+                        <div class="stat-description">Atención médica las 24 horas</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfacción del Paciente</div>
+                        <div class="stat-description">Según encuestas de calidad 2024</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">15,000+</div>
+                        <div class="stat-label">Cirugías Realizadas</div>
+                        <div class="stat-description">Con índices de éxito superiores al 95%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instalaciones Section -->
+        <section id="instalaciones" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestras Instalaciones</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>Contamos con instalaciones modernas y equipamiento de última generación para brindar la mejor atención médica:</p>
+                </div>
+                <div class="facilities-grid">
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">🏥</div>
+                            <div class="facility-title">Áreas de Hospitalización</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>40 habitaciones privadas con baño completo</li>
+                                <li>Camas eléctricas con control remoto</li>
+                                <li>Sistema de enfermería centralizado</li>
+                                <li>Televisión por cable y WiFi gratuito</li>
+                                <li>Aire acondicionado en todas las habitaciones</li>
+                                <li>Área de descanso para familiares</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">⚕️</div>
+                            <div class="facility-title">Quirófanos</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>2 quirófanos completamente equipados</li>
+                                <li>Sistema de ventilación de presión positiva</li>
+                                <li>Equipos de anestesia de última generación</li>
+                                <li>Sistemas de monitoreo avanzado</li>
+                                <li>Sala de recuperación post-anestésica</li>
+                                <li>Equipos de laparoscopia</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">🔬</div>
+                            <div class="facility-title">Laboratorio Clínico</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>Equipos automatizados para análisis</li>
+                                <li>Resultados disponibles en 2-4 horas</li>
+                                <li>Más de 200 tipos de exámenes</li>
+                                <li>Control de calidad internacional</li>
+                                <li>Sistema de resultados en línea</li>
+                                <li>Toma de muestras a domicilio</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">📱</div>
+                            <div class="facility-title">Diagnóstico por Imágenes</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>Rayos X digital de alta resolución</li>
+                                <li>Ultrasonido Doppler color</li>
+                                <li>Tomógrafo computarizado multicorte</li>
+                                <li>Equipos de endoscopia</li>
+                                <li>Mamografía digital</li>
+                                <li>Sistema PACS para almacenamiento</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">🚨</div>
+                            <div class="facility-title">Emergencias</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>Atención médica 24 horas, 7 días</li>
+                                <li>Sala de trauma equipada</li>
+                                <li>Unidad de cuidados intensivos</li>
+                                <li>Desfibriladores automáticos</li>
+                                <li>Sistema de ambulancia</li>
+                                <li>Médicos especialistas de guardia</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-in">
+                        <div class="facility-header">
+                            <div class="facility-icon">🏢</div>
+                            <div class="facility-title">Servicios Generales</div>
+                        </div>
+                        <div class="facility-content">
+                            <ul class="facility-list">
+                                <li>Farmacia hospitalaria completa</li>
+                                <li>Cafetería y área de descanso</li>
+                                <li>Estacionamiento gratuito</li>
+                                <li>Capilla ecuménica</li>
+                                <li>Sistema de seguridad 24/7</li>
+                                <li>Acceso para personas con discapacidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificaciones Section -->
+        <section id="certificaciones" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Certificaciones y Reconocimientos</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>Nuestro compromiso con la calidad está respaldado por certificaciones nacionales e internacionales:</p>
+                </div>
+                <div class="certifications-grid">
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">🏆</div>
+                        <div class="cert-title">ISO 9001:2015</div>
+                        <div class="cert-description">Certificación internacional en sistemas de gestión de calidad para servicios de salud</div>
+                    </div>
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">🛡️</div>
+                        <div class="cert-title">Habilitación Ministerio de Salud</div>
+                        <div class="cert-description">Hospital habilitado por el Ministerio de Salud de Honduras para todas nuestras especialidades</div>
+                    </div>
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">⭐</div>
+                        <div class="cert-title">Acreditación JCI</div>
+                        <div class="cert-description">En proceso de acreditación con Joint Commission International para estándares globales</div>
+                    </div>
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">🔒</div>
+                        <div class="cert-title">Certificación HIPAA</div>
+                        <div class="cert-description">Cumplimiento de estándares internacionales de privacidad y seguridad de datos médicos</div>
+                    </div>
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">🌿</div>
+                        <div class="cert-title">Hospital Verde</div>
+                        <div class="cert-description">Reconocimiento por prácticas sostenibles y manejo responsable de residuos hospitalarios</div>
+                    </div>
+                    <div class="certification-card fade-in">
+                        <div class="cert-icon">👨‍⚕️</div>
+                        <div class="cert-title">Centro de Enseñanza</div>
+                        <div class="cert-description">Acreditado como centro de prácticas para estudiantes de medicina y enfermería</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación Section -->
+        <section id="ubicacion" class="info-section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestra Ubicación</h2>
+                </div>
+                <div class="section-content fade-in">
+                    <p>Estamos estratégicamente ubicados en el corazón de San Pedro Sula para brindar fácil acceso a nuestros servicios médicos las 24 horas del día:</p>
+                </div>
+                <div class="location-content">
+                    <div class="location-info fade-in">
+                        <h3>Información de Contacto</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <span>Av. Circunvalación, Barrio Los Andes<br>San Pedro Sula, Cortés, Honduras</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <span>Línea Principal: +504 2550-1234</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🚨</div>
+                            <span>Emergencias: +504 2550-1000</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <span>info@hospitalliceistasps.hn</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <span>Consultas: Lunes a Viernes 7:00 AM - 6:00 PM<br>
+                                  Sábados: 8:00 AM - 2:00 PM<br>
+                                  Emergencias: 24 horas, 7 días</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🚗</div>
+                            <span>Estacionamiento gratuito para 50 vehículos</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🚌</div>
+                            <span>Transporte público: Rutas 101, 105, 110, 115</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">♿</div>
+                            <span>Acceso completo para personas con discapacidad</span>
+                        </div>
+                    </div>
+                    <div class="map-container fade-in">
+                        <div class="map-placeholder">
+                            <div class="map-icon">🗺️</div>
+                            <h3>Nuestra Ubicación</h3>
+                            <p>Aquí se mostraría el mapa interactivo<br>con la ubicación exacta del hospital</p>
+                            <p style="color: #888; font-size: 0.9rem; margin-top: 20px;">
+                                <strong>Referencias para llegar:</strong><br>
+                                • Desde el Centro: Tomar Av. Circunvalación hacia el norte<br>
+                                • Desde el aeróleo: 15 minutos en taxi<br>
+                                • Frente al Centro Comercial Los Andes<br>
+                                • A 2 cuadras del Hospital Mario Catarino Rivas<br>
+                                • GPS: 15.5047° N, 88.0256° W
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Hospital Liceista SPS © 2025 - Todos los derechos reservados</p>
+            <p>Comprometidos con la salud de San Pedro Sula desde 2008</p>
+            <p>LMH - Diseño Web II | Contacto: <a href="mailto:andresvillalvir@gmail.com">andresvillalvir@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Animaciones al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todos los elementos con clase fade-in
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Smooth scrolling para los enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contador animado para estadísticas
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Activar contadores cuando entren en vista
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    if (number && !number.classList.contains('animated')) {
+                        number.classList.add('animated');
+                        const text = number.textContent.replace(/[^\d]/g, '');
+                        if (text) {
+                            const target = parseInt(text);
+                            number.textContent = '0';
+                            animateCounter(number, target);
+                        }
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
+                        <div class="value-icon">💙</div>
+                        <h4>Compasión</h4>
+                        <p>Tratamos a cada paciente con empatía, respeto y dignidad, entendiendo sus necesidades únicas y acompañándolos en su proceso de sanación.</p>
+                    </div>
+                    <div class="value-item fade-in">
+                        <div class="value-icon">🎯</div>
+                        <h4>Excelencia</h4>
+                        <p>Buscamos continuamente la mejora en nuestros servicios, la actualización de nuestros conocimientos y la implementación de las mejores prácticas médicas.</p>
+                    </div>
+                    <div class="value-item fade-in">

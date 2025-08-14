@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Liceista SPS - Inicio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #5c5c5e, #9c9cae);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        /* NAVBAR */
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0;
+            flex-wrap: wrap;
+            z-index: 999;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 12px 20px;
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            left: 0;
+        }
+
+        nav ul li a:hover {
+            color: #cfcfcf;
+            transform: translateY(-2px);
+        }
+
+        /* SUBMENÚ */
+        nav ul li div {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 15px 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav ul li:hover div {
+            display: block;
+        }
+
+        nav ul li div ul {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li div ul li a {
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li div ul li a:hover {
+            background: linear-gradient(135deg, #5f5f68, #888);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, rgba(92, 92, 94, 0.9), rgba(156, 156, 174, 0.9)), 
+                        url('hospital.jpg') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(95, 95, 104, 0.8), rgba(74, 74, 79, 0.6));
+            background-image: url('img/background\ h.jpg');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5f5f68, #4a4a4f);
+            color: white;
+            box-shadow: 0 6px 20px rgba(95, 95, 104, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #5f5f68;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* STATS SECTION */
+        .stats {
+            background: linear-gradient(135deg, #5f5f68, #4a4a4f);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* DOCTORS SECTION */
+        .doctors {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .doctor-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .doctor-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5f5f68, #888);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .doctor-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .doctor-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .doctor-speciality {
+            background: linear-gradient(135deg, #5f5f68, #888);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            background: linear-gradient(135deg, rgba(92, 92, 94, 0.95), rgba(156, 156, 174, 0.95)), 
+                        url('hospital.jpg') center/cover;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(95, 95, 104, 0.8);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SCROLL ANIMATIONS */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .service-card:nth-child(2n) {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+
+                <li>
+                    <a href="ServiciosMedicos.html">Servicios médicos</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Consulta médica</a></li>
+                            <li><a href="#">Laboratorio</a></li>
+                            <li><a href="#">Farmacia</a></li>
+                            <li><a href="#">Rayos X</a></li>
+                            <li><a href="#">Ultrasonido</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="NuestrosMedicos.html">Nuestros médicos</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Dr. Maynor López</a></li>
+                            <li><a href="#">Dra. Ana Pérez</a></li>
+                            <li><a href="#">Dr. Juan García</a></li>
+                            <li><a href="#">Dra. María López</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="resultados.html">Para pacientes</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Resultados de laboratorio</a></li>
+                            <li><a href="#">Recetas médicas</a></li>
+                            <li><a href="#">Información de seguros</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="../DevWeb_1/insertar_medico.php">Sistema de gestiones</a>
+                    <div>
+                        <ul>
+                            <li><a href="../DevWeb_1/insertar_medico.php">Médicos</a></li>
+                            <li><a href="../DevWeb_1/insertar_paciente.php">Pacientes</a></li>
+                            <li><a href="../DevWeb_1/insertar_historial.php">Historial Médico</a></li>
+                            <li><a href="../DevWeb_1/insertar_especialidad.php">Especialidades</a></li>
+                            <li><a href="../DevWeb_1/insertar_citas.php">Citas</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="Información.html">Información</a>
+                    <div>
+                        <ul>
+                            <li><a href="#">Historia del hospital</a></li>
+                            <li><a href="#">Misión y visión</a></li>
+                            <li><a href="#">Valores</a></li>
+                            <li><a href="#">Ubicación</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Hospital Liceista SPS</h1>
+                <p>Cuidando tu salud con excelencia médica y tecnología de vanguardia en San Pedro Sula</p>
+                <div class="hero-buttons">
+                    <a href="../DevWeb_1/insertar_citas.php" class="btn btn-primary">Agendar Cita</a>
+                    <a href="ServiciosMedicos.html" class="btn btn-secondary">Nuestros Servicios</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestros Servicios</h2>
+                    <p>Ofrecemos atención médica integral con los más altos estándares de calidad</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🏥</div>
+                        <h3>Consulta Médica</h3>
+                        <p>Atención médica general con profesionales especializados para el diagnóstico y tratamiento integral.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🔬</div>
+                        <h3>Laboratorio</h3>
+                        <p>Análisis clínicos y estudios de laboratorio con tecnología moderna para diagnósticos precisos.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">💊</div>
+                        <h3>Farmacia</h3>
+                        <p>Medicamentos y productos farmacéuticos de calidad para complementar su tratamiento médico.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">📱</div>
+                        <h3>Rayos X</h3>
+                        <p>Estudios radiológicos digitales con equipos de última generación para diagnósticos precisos.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🫀</div>
+                        <h3>Ultrasonido</h3>
+                        <p>Ecografías y estudios de ultrasonido para el diagnóstico no invasivo y seguimiento médico.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🚑</div>
+                        <h3>Emergencias</h3>
+                        <p>Atención médica de emergencia las 24 horas con personal especializado y equipos modernos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Nuestra Experiencia</h2>
+                    <p>Años de servicio comprometido con la salud de San Pedro Sula</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Pacientes Atendidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Especialidades Médicas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Atención de Emergencia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section class="doctors">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Nuestro Equipo Médico</h2>
+                    <p>Profesionales altamente calificados comprometidos con su bienestar</p>
+                </div>
+                <div class="doctors-grid">
+                    <div class="doctor-card fade-in">
+                        <div class="doctor-avatar">ML</div>
+                        <h3>Dr. Maynor López</h3>
+                        <p>Medicina Interna y Cardiología</p>
+                        <span class="doctor-speciality">Cardiología</span>
+                    </div>
+                    <div class="doctor-card fade-in">
+                        <div class="doctor-avatar">AP</div>
+                        <h3>Dra. Ana Pérez</h3>
+                        <p>Ginecología y Obstetricia</p>
+                        <span class="doctor-speciality">Ginecología</span>
+                    </div>
+                    <div class="doctor-card fade-in">
+                        <div class="doctor-avatar">JG</div>
+                        <h3>Dr. Juan García</h3>
+                        <p>Pediatría y Neonatología</p>
+                        <span class="doctor-speciality">Pediatría</span>
+                    </div>
+                    <div class="doctor-card fade-in">
+                        <div class="doctor-avatar">ML</div>
+                        <h3>Dra. María López</h3>
+                        <p>Dermatología y Cirugía Estética</p>
+                        <span class="doctor-speciality">Dermatología</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>¿Necesitas Atención Médica?</h2>
+                    <p>Agenda tu cita hoy mismo y recibe la mejor atención médica en San Pedro Sula</p>
+                    <a href="../DevWeb_1/insertar_citas.php" class="btn btn-primary">Agendar Cita Ahora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Hospital Liceista SPS © 2025 - Todos los derechos reservados</p>
+            <p>LMH - Diseño Web II</p>
+            <p>Contacto: <a href="mailto:andresvillalvir@gmail.com" style="color: #cfcfcf;">andresvillalvir@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animación de números en stats
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    const suffix = counter.textContent.replace(/[\d]/g, '');
+                    counter.textContent = Math.floor(current) + suffix;
+                }, 16);
+            });
+        };
+
+        // Activar animación cuando la sección stats sea visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

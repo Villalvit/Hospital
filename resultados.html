@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados de Laboratorio - Centro Médico Familiar</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="resultados.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+
+        <li>
+          <a href="ServiciosMedicos.html">Servicios médicos</a>
+          <div>
+            <ul>
+              <li><a href="#">Consulta médica</a></li>
+              <li><a href="#">Laboratorio</a></li>
+              <li><a href="#">Farmacia</a></li>
+              <li><a href="#">Rayos X</a></li>
+              <li><a href="#">Ultrasonido</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <a href="NuestrosMedicos.html">Nuestros médicos</a>
+          <div>
+            <ul>
+              <li><a href="#">Dr. Maynor López</a></li>
+              <li><a href="#">Dra. Ana Pérez</a></li>
+              <li><a href="#">Dr. Juan García</a></li>
+              <li><a href="#">Dra. María López</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <a href="resultados.html">Para pacientes</a>
+          <div>
+            <ul>
+              <li><a href="#resultados">Resultados de laboratorio</a></li>
+              <li><a href="#recetasResultados">Recetas médicas</a></li>
+              <li><a href="#segurosSection">Información de seguros</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <a href="../DevWeb_1/insertar_medico.php">Sistema de gestiones</a>
+          <div>
+            <ul>
+            <li><a href="../DevWeb_1/insertar_medico.php">Médicos</a></li>
+              <li><a href="../DevWeb_1/insertar_paciente.php">Pacientes</a></li>
+              <li><a href="../DevWeb_1/insertar_historial.php">Historial Médico</a></li>
+              <li><a href="../DevWeb_1/insertar_especialidad.php">Especialidades</a></li>
+              <li><a href="../DevWeb_1/insertar_citas.php">Citas</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <a href="Información.html">Información</a>
+          <div>
+            <ul>
+              <li><a href="#">Historia del hospital</a></li>
+              <li><a href="#">Misión y visión</a></li>
+              <li><a href="#">Valores</a></li>
+              <li><a href="#">Ubicación</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li><a href="Contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="resultados-main">
+    <!-- Hero Section -->
+    <section class="hero-resultados">
+      <div class="hero-content">
+        <h1>Resultados de Laboratorio</h1>
+        <p>Consulta tus resultados de manera segura y confidencial</p>
+      </div>
+    </section>
+
+    <!-- Formulario de búsqueda -->
+    <section class="busqueda-section">
+      <div class="container">
+        <div class="busqueda-form">
+          <h2>Consultar Resultados</h2>
+          <p class="form-description">Ingresa tus datos para acceder a tus resultados de laboratorio</p>
+          
+          <form id="formBusqueda" class="form-resultados">
+            <div class="form-group">
+              <label for="cedula">Número de Cédula o Identidad</label>
+              <input type="text" id="cedula" name="cedula" required placeholder="0000-0000-00000">
+            </div>
+            
+            <div class="form-group">
+              <label for="codigo">Código de Resultado</label>
+              <input type="text" id="codigo" name="codigo" required placeholder="LAB-2025-0001">
+            </div>
+            
+            <div class="form-group">
+              <label for="fecha">Fecha de la Muestra</label>
+              <input type="date" id="fecha" name="fecha" required>
+            </div>
+            
+            <button type="submit" class="btn-buscar">
+              <span class="btn-text">Buscar Resultados</span>
+              <span class="btn-loading">Buscando...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados -->
+    <section class="resultados-section" id="resultados" style="display: none;">
+      <div class="container">
+        <div class="resultados-header">
+          <h3>Resultados Encontrados</h3>
+          <button class="btn-imprimir" onclick="imprimirResultados()">
+            📄 Imprimir Resultados
+          </button>
+        </div>
+        
+        <div class="resultado-card" id="resultadoContent">
+          <!-- El contenido se generará dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagen Divisoria -->
+    <section class="imagen-divisoria">
+      <div class="divisor-content">
+        <img src="img/receta.jpg" alt="Servicios Médicos" class="imagen-divisor">
+        <div class="divisor-overlay">
+          <h2>Servicios Digitales Completos</h2>
+          <p>Accede a todos tus documentos médicos de forma segura</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Recetas Médicas -->
+    <section class="busqueda-section recetas-section">
+      <div class="container">
+        <div class="busqueda-form">
+          <h2>Consultar Recetas Médicas</h2>
+          <p class="form-description">Ingresa tus datos para acceder a tus recetas médicas digitales</p>
+          
+          <form id="formRecetas" class="form-resultados">
+            <div class="form-group">
+              <label for="cedulaReceta">Número de Cédula o Identidad</label>
+              <input type="text" id="cedulaReceta" name="cedulaReceta" required placeholder="0000-0000-00000">
+            </div>
+            
+            <div class="form-group">
+              <label for="codigoReceta">Código de Receta</label>
+              <input type="text" id="codigoReceta" name="codigoReceta" required placeholder="REC-2025-0001">
+            </div>
+            
+            <div class="form-group">
+              <label for="fechaConsulta">Fecha de Consulta</label>
+              <input type="date" id="fechaConsulta" name="fechaConsulta" required>
+            </div>
+            
+            <button type="submit" class="btn-buscar">
+              <span class="btn-text">Buscar Recetas</span>
+              <span class="btn-loading">Buscando...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados de Recetas -->
+    <section class="resultados-section" id="recetasResultados" style="display: none;">
+      <div class="container">
+        <div class="resultados-header">
+          <h3>Recetas Encontradas</h3>
+          <button class="btn-imprimir" onclick="imprimirRecetas()">
+            📄 Imprimir Recetas
+          </button>
+        </div>
+        
+        <div class="resultado-card" id="recetaContent">
+          <!-- El contenido se generará dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagen Divisoria 2 -->
+    <section class="imagen-divisoria">
+      <div class="divisor-content">
+        <img src="img/seguro.jpg" alt="Seguros Médicos" class="imagen-divisor">
+        <div class="divisor-overlay">
+          <h2>Información de Seguros</h2>
+          <p>Consulta tu cobertura y beneficios médicos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Información de Seguros -->
+    <section class="busqueda-section seguros-section" id="segurosSection">
+      <div class="container">
+        <div class="busqueda-form">
+          <h2>Consultar Información de Seguros</h2>
+          <p class="form-description">Ingresa tus datos para verificar tu cobertura y beneficios de seguro médico</p>
+          
+          <form id="formSeguros" class="form-resultados">
+            <div class="form-group">
+              <label for="cedulaSeguro">Número de Cédula o Identidad</label>
+              <input type="text" id="cedulaSeguro" name="cedulaSeguro" required placeholder="0000-0000-00000">
+            </div>
+            
+            <div class="form-group">
+              <label for="numeroPoliza">Número de Póliza</label>
+              <input type="text" id="numeroPoliza" name="numeroPoliza" required placeholder="POL-2025-0001">
+            </div>
+            
+            <div class="form-group">
+              <label for="companiaSeguros">Compañía de Seguros</label>
+              <select id="companiaSeguros" name="companiaSeguros" required>
+                <option value="">Selecciona tu aseguradora</option>
+                <option value="seguros-atlantida">Seguros Atlántida</option>
+                <option value="seguros-equidad">Seguros Equidad</option>
+                <option value="seguros-continental">Seguros Continental</option>
+                <option value="seguros-crefisa">Seguros CREFISA</option>
+                <option value="seguros-palic">Seguros PALIC</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            
+            <button type="submit" class="btn-buscar">
+              <span class="btn-text">Consultar Seguro</span>
+              <span class="btn-loading">Consultando...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados de Seguros -->
+    <section class="resultados-section" id="segurosResultados" style="display: none;">
+      <div class="container">
+        <div class="resultados-header">
+          <h3>Información de Seguro</h3>
+          <button class="btn-imprimir" onclick="imprimirSeguro()">
+            📄 Imprimir Información
+          </button>
+        </div>
+        
+        <div class="resultado-card" id="seguroContent">
+          <!-- El contenido se generará dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <div class="ayuda-item">
+            <h4>¿Cómo verifico mi cobertura de seguro?</h4>
+            <p>Ingresa tu número de cédula y póliza. Podrás ver tu cobertura, deducibles, copagos y beneficios disponibles.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Qué hacer si mi seguro no aparece en la lista?</h4>
+            <p>Selecciona "Otros" y contacta con nuestro departamento de seguros para verificar la cobertura manualmente.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Puedo autorizar tratamientos en línea?</h4>
+            <p>Sí, una vez verificada tu póliza podrás solicitar y consultar el estado de autorizaciones para tratamientos.</p>
+          </div>          <div class="info-item">
+            <div class="info-icon">🛡️</div>
+            <h3>Cobertura Completa</h3>
+            <p>Verifica tu cobertura de seguro médico y conoce todos los beneficios disponibles para ti y tu familia.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">💳</div>
+            <h3>Proceso Simplificado</h3>
+            <p>Consulta el estado de tus reclamaciones y autoriza tratamientos de forma rápida y eficiente.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">📊</div>
+            <h3>Estado de Cuenta</h3>
+            <p>Mantente al día con tu estado de cuenta, deducibles, copagos y límites de cobertura actualizados.</p>
+          </div>
+    <!-- Información adicional -->
+    <section class="info-section">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">🔒</div>
+            <h3>Seguridad Garantizada</h3>
+            <p>Tus resultados están protegidos con los más altos estándares de seguridad y confidencialidad médica.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">⏰</div>
+            <h3>Disponible 24/7</h3>
+            <p>Accede a tus resultados en cualquier momento del día, los 7 días de la semana desde cualquier dispositivo.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+            <h3>Fácil Acceso</h3>
+            <p>Consulta rápida y sencilla desde tu computadora, tablet o teléfono móvil con una interfaz intuitiva.</p>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">💊</div>
+            <h3>Recetas Digitales</h3>
+            <p>Consulta tus recetas médicas digitales y obtén información detallada sobre tus medicamentos prescritos.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">👨‍⚕️</div>
+            <h3>Prescripciones Verificadas</h3>
+            <p>Todas las recetas están firmadas digitalmente por nuestros médicos certificados para garantizar su autenticidad.</p>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">📋</div>
+            <h3>Historial Completo</h3>
+            <p>Mantén un registro completo de todas tus prescripciones y consulta tu historial médico cuando lo necesites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de ayuda -->
+    <section class="ayuda-section">
+      <div class="container">
+        <h2>¿Necesitas Ayuda?</h2>
+        <div class="ayuda-content">
+          <div class="ayuda-item">
+            <h4>¿Dónde encuentro mi código de resultado?</h4>
+            <p>El código se encuentra en el recibo que te entregamos al tomar la muestra. Tiene el formato LAB-YYYY-XXXX.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Dónde encuentro mi código de receta?</h4>
+            <p>El código de receta está en el documento que te entregó el médico después de la consulta. Tiene el formato REC-YYYY-XXXX.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Cuánto tiempo tardan los resultados?</h4>
+            <p>Los resultados básicos están disponibles en 24-48 horas. Estudios especializados pueden tomar de 3-7 días.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Las recetas digitales son válidas en farmacias?</h4>
+            <p>Sí, nuestras recetas digitales son completamente válidas y reconocidas por todas las farmacias autorizadas.</p>
+          </div>
+          
+          <div class="ayuda-item">
+            <h4>¿Qué hago si no encuentro mis resultados o recetas?</h4>
+            <p>Contacta a nuestro servicio al cliente al <strong>(504) 2234-5678</strong> o visita nuestras instalaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Centro Médico Familiar © 2025</p>
+  </footer>
+
+  <script src="resultados.js"></script>
+</body>
+</html>

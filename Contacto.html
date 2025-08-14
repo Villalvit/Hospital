@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Hospital Liceista SPS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #5c5c5e, #9c9cae);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* NAVBAR */
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 12px 20px;
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 40px 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #5c5c5e, #9c9cae);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            border-radius: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #5f5f68, #888);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-content {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-content p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* CONTACT GRID */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* CARDS */
+        .contact-form-card,
+        .contact-info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-form-card:hover,
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-title,
+        .info-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #5f5f68;
+            box-shadow: 0 0 0 3px rgba(95, 95, 104, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #5f5f68, #888);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(95, 95, 104, 0.4);
+        }
+
+        /* CONTACT INFO */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #5f5f68;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* MESSAGE STYLES */
+        .message {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #cfcfcf;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-form-card,
+            .contact-info-card {
+                padding: 30px 25px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-form-card,
+            .contact-info-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* LOADING ANIMATION */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="ServiciosMedicos.html">Servicios médicos</a></li>
+                <li><a href="NuestrosMedicos.html">Nuestros médicos</a></li>
+                <li><a href="resultados.html">Para pacientes</a></li>
+                <li><a href="../DevWeb_1/insertar_medico.php">Sistema de gestiones</a></li>
+                <li><a href="Información.html">Información</a></li>
+                <li><a href="Contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Contáctanos</h1>
+                <p>Estamos aquí para ayudarte las 24 horas del día</p>
+            </section>
+
+            <!-- Contact Section -->
+            <div class="section-title">
+                <h2>Ponte en Contacto</h2>
+            </div>
+            
+            <div class="section-content">
+                <p>Tu salud es nuestra prioridad. Envíanos tu mensaje y nuestro equipo te responderá a la brevedad posible.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Formulario de Contacto -->
+                <div class="contact-form-card">
+                    <h3 class="form-title">Envíanos un Mensaje</h3>
+
+                    <div id="statusMessage" class="message"></div>
+
+                    <form id="contactForm" action="#" >
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre completo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required placeholder="Ej: +504 9999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" required placeholder="Describe tu consulta, duda o comentario..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            📨 Enviar Mensaje
+                        </button>
+    <?php
+                        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $conn = new mysqli('localhost', 'root', '', 'hospital');
+    $nombre = $_POST['nombre'];
+    $telefono = $_POST['telefono'];
+    $mensaje = $_POST['mensaje'];
+    $conn->query("INSERT INTO contacto (nombre, telefono, mensaje) VALUES ('$nombre', '$telefono', '$mensaje')");
+    // agregar el css para mostrar el mensaje cita registrada correctamente
+    echo "<style>p { color: green; }</style>";
+    echo "<p>Cita registrada correctamente.</p>";
+}
+
+?>
+                    </form>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="contact-info-card">
+                    <h3 class="info-title">Información de Contacto</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-label">Dirección</div>
+                            <div class="contact-value">
+                                Av. Circunvalación, Barrio Los Andes<br>
+                                San Pedro Sula, Cortés, Honduras
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-label">Línea Principal</div>
+                            <div class="contact-value">+504 2550-1234</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🚨</div>
+                        <div>
+                            <div class="contact-label">Emergencias 24/7</div>
+                            <div class="contact-value">+504 2550-1000</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <div class="contact-label">Correo Electrónico</div>
+                            <div class="contact-value">info@hospitalliceistasps.hn</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <div class="contact-label">Horarios de Consulta</div>
+                            <div class="contact-value">
+                                Lunes a Viernes: 7:00 AM - 6:00 PM<br>
+                                Sábados: 8:00 AM - 2:00 PM<br>
+                                <strong>Emergencias: 24 horas, 7 días</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🚗</div>
+                        <div>
+                            <div class="contact-label">Estacionamiento</div>
+                            <div class="contact-value">Gratuito para 50 vehículos</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🚌</div>
+                        <div>
+                            <div class="contact-label">Transporte Público</div>
+                            <div class="contact-value">Rutas: 101, 105, 110, 115</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">♿</div>
+                        <div>
+                            <div class="contact-label">Accesibilidad</div>
+                            <div class="contact-value">Acceso completo para personas con discapacidad</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Hospital Liceista SPS © 2025 - Todos los derechos reservados</p>
+            <p>Comprometidos con la salud de San Pedro Sula desde 2008</p>
+            <p>LMH - Diseño Web II | Contacto: <a href="mailto:andresvillalvir@gmail.com">andresvillalvir@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let isSubmitting = false;
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página cargada correctamente');
+            initializeForm();
+        });
+
+        // Inicializar formulario
+        function initializeForm() {
+            const form = document.getElementById('contactForm');
+            if (!form) {
+                console.error('Formulario no encontrado');
+                return;
+            }
+
+            // Envío del formulario
+            form.addEventListener('submit', handleFormSubmit);
+            
+            // Formateo del teléfono
+            const telefonoField = document.getElementById('telefono');
+            if (telefonoField) {
+                telefonoField.addEventListener('input', formatPhone);
+            }
+        }
+
+        // Formatear teléfono
+        function formatPhone(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value.startsWith('504')) {
+                    value = '+504 ' + value.slice(3);
+                } else if (!value.startsWith('504') && value.length === 8) {
+                    value = '+504 ' + value;
+                }
+                
+                // Formatear como +504 9999-9999
+                if (value.includes('+504') && value.length > 9) {
+                    const cleaned = value.replace('+504 ', '');
+                    if (cleaned.length >= 4) {
+                        value = '+504 ' + cleaned.slice(0, 4) + '-' + cleaned.slice(4, 8);
+                    }
+                }
+            }
+            
+            e.target.value = value;
+        }
+
+        // Manejar envío del formulario
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (isSubmitting) return;
+
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const statusMessage = document.getElementById('statusMessage');
+
+            // Validar campos requeridos
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            if (!nombre || !telefono || !mensaje) {
+                showMessage('Por favor, completa todos los campos obligatorios.', 'error');
+                return;
+            }
+
+            // Simular envío
+            simulateFormSubmission(form, submitBtn, statusMessage);
+        }
+
+        // Simular envío del formulario
+        function simulateFormSubmission(form, submitBtn, statusMessage) {
+            isSubmitting = true;
+
+            // Cambiar estado del botón
+            submitBtn.innerHTML = '<div class="loading"></div>Enviando...';
+            submitBtn.disabled = true;
+
+            // Simular tiempo de envío
+            setTimeout(() => {
+                // Simulamos éxito
+                showMessage('¡Tu mensaje ha sido enviado exitosamente! Nos pondremos en contacto contigo pronto.', 'success');
+                form.reset();
+
+                // Restaurar botón
+                submitBtn.innerHTML = '📨 Enviar Mensaje';
+                submitBtn.disabled = false;
+                isSubmitting = false;
+
+            }, 2000);
+        }
+
+        // Mostrar mensaje de estado
+        function showMessage(text, type) {
+            const statusMessage = document.getElementById('statusMessage');
+            if (statusMessage) {
+                statusMessage.textContent = text;
+                statusMessage.className = `message ${type} show`;
+
+                // Auto-ocultar después de 5 segundos
+                setTimeout(() => {
+                    statusMessage.classList.remove('show');
+                }, 5000);
+
+                // Scroll al mensaje
+                statusMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    </script>
+</body>
+</html>
